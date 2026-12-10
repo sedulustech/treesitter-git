@@ -9,11 +9,18 @@ The grammar is line-structured, and each element answers "which line is this":
 | --- | --- |
 | `subject` | the first line, the one `git log --oneline` shows |
 | `message_line` | body prose |
-| `trailer` | `Token: value`, the block `git interpret-trailers` groups |
+| `trailer` | a trailer-shaped line, `Token: value` |
 | `comment` | a `#` line: git's template, still present while a hook runs |
+| `blank_line` | the paragraph break between blocks |
 
 The first line is a `subject` by position and by lexical precedence, so `fix: close the loop` is a
 subject at line 1 and a trailer in the body.
+
+`trailer` names a trailer-shaped line: a key, a colon, and a value. The grammar labels that shape
+wherever the line sits, including mid-body prose such as `Note: the flag is off`. git's rule is
+narrower: `git interpret-trailers` reads only the last paragraph, and only when a blank line
+separates it from the subject. `blank_line` exposes the paragraph break, so a consumer can apply
+git's rule; the grammar itself does not.
 
 There are no `diff` and no `rebase` nodes. A patch is another format, and a rule that reads a change
 wants the patch as its own unit. There is no external scanner either: the `type(scope)!` split is an

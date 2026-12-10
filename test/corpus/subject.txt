@@ -18,6 +18,7 @@ It reads the body too.
 
 (source_file
   (subject)
+  (blank_line)
   (message_line)
   (message_line))
 
@@ -31,4 +32,5 @@ body line
 
 (source_file
   (comment)
+  (blank_line)
   (message_line))

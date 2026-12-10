@@ -11,19 +11,23 @@ Co-authored-by: B <b@c.d>
 
 (source_file
   (subject)
+  (blank_line)
   (message_line)
+  (blank_line)
   (trailer)
   (trailer))
 
 ================================================================================
-a trailer with no body
+a trailer with no body, separated by a blank line
 ================================================================================
 fix: close the loop
+
 Signed-off-by: A <a@b.c>
 --------------------------------------------------------------------------------
 
 (source_file
   (subject)
+  (blank_line)
   (trailer))
 
 ================================================================================
@@ -36,4 +40,5 @@ Note that the flag defaults to off.
 
 (source_file
   (subject)
+  (blank_line)
   (message_line))
