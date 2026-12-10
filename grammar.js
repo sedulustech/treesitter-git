@@ -44,8 +44,8 @@ module.exports = grammar({
 
     message_line: () => token(/[^\n\r#][^\n\r]*/),
 
-    // `Token: value`. Longer than the message_line pattern that matches the same text, so the
-    // lexer prefers the trailer and a `Signed-off-by:` block never reads as prose.
+    // `Token: value`. The pattern matches the same span as message_line, so length cannot decide;
+    // `prec(1)` is what makes the lexer prefer the trailer.
     trailer: () => token(prec(1, seq(/[A-Za-z][A-Za-z0-9_-]*/, ":", /[^\n\r]*/))),
 
     comment: () => token(seq("#", /[^\n\r]*/)),
