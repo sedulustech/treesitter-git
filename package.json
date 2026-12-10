@@ -14,9 +14,9 @@
     "commit"
   ],
   "peerDependencies": {
-    "tree-sitter": "^0.25.0"
+    "tree-sitter": "0.25.0"
   },
   "devDependencies": {
-    "tree-sitter-cli": "^0.26.9"
+    "tree-sitter-cli": "0.26.9"
   }
 }
