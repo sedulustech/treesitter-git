@@ -6,7 +6,6 @@
       "scope": "text.gitcommit",
       "path": ".",
       "file-types": [],
-      "highlights": "queries/highlights.scm",
       "injection-regex": "^gitcommit$"
     }
   ],
