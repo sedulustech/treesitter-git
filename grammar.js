@@ -31,15 +31,15 @@ module.exports = grammar({
 
     // prec over the trailer rule: `fix: close the loop` is a subject on line 1 and a trailer in the
     // body, and the trailer pattern matches both. The lexer settles it by precedence.
-    subject: () => token(prec(2, /[^\n#][^\n]*/)),
+    subject: () => token(prec(2, /[^\n\r#][^\n\r]*/)),
 
-    message_line: () => token(/[^\n#][^\n]*/),
+    message_line: () => token(/[^\n\r#][^\n\r]*/),
 
     // `Token: value`. Longer than the message_line pattern that matches the same text, so the
     // lexer prefers the trailer and a `Signed-off-by:` block never reads as prose.
-    trailer: () => token(prec(1, seq(/[A-Za-z][A-Za-z0-9_-]*/, ":", /[^\n]*/))),
+    trailer: () => token(prec(1, seq(/[A-Za-z][A-Za-z0-9_-]*/, ":", /[^\n\r]*/))),
 
-    comment: () => token(seq("#", /[^\n]*/)),
+    comment: () => token(seq("#", /[^\n\r]*/)),
 
     _newline: () => /\r?\n+/,
   },
