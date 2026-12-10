@@ -1,4 +1,5 @@
 # The corpus is the grammar's own test: every case in test/corpus names the tree it must parse to.
+# The wasm job runs the release's build line and loads the result with web-tree-sitter.
 name: ci
 
 on:
@@ -21,3 +22,35 @@ jobs:
         run: npx --yes tree-sitter-cli@0.26.9 generate
       - name: Run the corpus
         run: npx --yes tree-sitter-cli@0.26.9 test
+
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.24.0"
+      - name: Generate the parser
+        run: npx --yes tree-sitter-cli@0.26.9 generate
+      - name: Install emscripten
+        # The setup-emsdk action ships a stale emsdk whose `update-tags` no longer runs, so the SDK
+        # version has to be checked out from a pinned emsdk commit instead.
+        run: |
+          git init -q /tmp/emsdk && cd /tmp/emsdk
+          git remote add origin https://github.com/emscripten-core/emsdk.git
+          git fetch -q --depth 1 origin f580e3025763bdeb407f70e933bf17c51bdc9c1f
+          git checkout -q FETCH_HEAD
+          ./emsdk install 5.0.7 > /dev/null
+          ./emsdk activate 5.0.7 > /dev/null
+      - name: Build the wasm module
+        # The same emcc line release.yml ships. A flag edit must break here, not after a tag.
+        run: |
+          source /tmp/emsdk/emsdk_env.sh > /dev/null
+          emcc -O0 -fvisibility=hidden -sSIDE_MODULE=2 -sWASM=1 \
+            -sEXPORTED_FUNCTIONS=_tree_sitter_git -Isrc src/parser.c -o git.wasm
+      - name: Install web-tree-sitter
+        run: npm install --no-save --no-package-lock --ignore-scripts --omit=peer web-tree-sitter@0.27.0
+      - name: Load the wasm and assert node text
+        run: |
+          node scripts/check-wasm.mjs
+          node test/text.mjs

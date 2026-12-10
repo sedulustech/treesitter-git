@@ -10,10 +10,26 @@ permissions:
   contents: write
 
 jobs:
-  wasm:
+  corpus:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.24.0"
+      - name: Generate the parser
+        run: npx --yes tree-sitter-cli@0.26.9 generate
+      - name: Run the corpus
+        run: npx --yes tree-sitter-cli@0.26.9 test
+
+  wasm:
+    needs: corpus
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.24.0"
       - name: Install emscripten
         # The setup-emsdk action ships a stale emsdk whose `update-tags` no longer runs, so the SDK
         # version has to be checked out from a pinned emsdk commit instead.
