@@ -56,6 +56,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --generate-notes \
-            --title "tree-sitter-git $GITHUB_REF_NAME" \
-            git.wasm git.wasm.sha256
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "release $GITHUB_REF_NAME exists; reusing it"
+          else
+            gh release create "$GITHUB_REF_NAME" --draft --generate-notes \
+              --title "tree-sitter-git $GITHUB_REF_NAME"
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber git.wasm git.wasm.sha256
