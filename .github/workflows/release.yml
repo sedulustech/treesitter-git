@@ -28,7 +28,8 @@ jobs:
         run: npx --yes tree-sitter-cli@0.26.9 generate
       - name: Build the wasm module
         # emscripten writes the `dylink.0` custom section web-tree-sitter 0.27 requires;
-        # SIDE_MODULE=2 keeps the export list to the one function the engine calls.
+        # SIDE_MODULE=2 leaves the C library out and exports the parser entry point plus the
+        # dylink plumbing (__wasm_call_ctors, __wasm_apply_data_relocs).
         run: |
           source /tmp/emsdk/emsdk_env.sh > /dev/null
           emcc -O0 -fvisibility=hidden -sSIDE_MODULE=2 -sWASM=1 \
