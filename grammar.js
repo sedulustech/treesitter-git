@@ -8,8 +8,9 @@
  *   `Fixes`. The node names the shape; git's last-paragraph rule needs the blank lines around it.
  * - any other line is a MESSAGE_LINE: body prose.
  * - a line starting with `#` is a COMMENT: git's own template, still present while a hook runs and
- *   stripped by git afterwards. The `# ---- >8 ----` scissors marker is one of them, and the
- *   lines under it are comments too, so a rule never reads text git throws away as prose.
+ *   stripped by git afterwards. The `# ---- >8 ----` scissors marker is one comment line, not a
+ *   mode switch: a line under it is a comment only if it also starts with `#`. Modelling the mode
+ *   needs an external scanner, which this grammar does not have.
  * - a blank line separates paragraphs, and is a `blank_line` node, so a rule can see the paragraph
  *   break that git's trailer rules depend on.
  *
