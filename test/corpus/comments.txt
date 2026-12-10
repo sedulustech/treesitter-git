@@ -1,0 +1,17 @@
+================================================================================
+git's template after the message
+================================================================================
+sdk(feat): a subject
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+--------------------------------------------------------------------------------
+
+(source_file
+  (subject)
+  (comment)
+  (comment)
+  (comment)
+  (comment))

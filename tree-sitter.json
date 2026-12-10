@@ -1,0 +1,21 @@
+{
+  "grammars": [
+    {
+      "name": "git",
+      "camelcase": "Git",
+      "scope": "text.gitcommit",
+      "path": ".",
+      "file-types": [],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^gitcommit$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Git commit message grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/sedulustech/treesitter-git"
+    }
+  }
+}
