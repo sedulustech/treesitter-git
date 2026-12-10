@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "Git commit message grammar for tree-sitter",
   "license": "MIT",
-  "main": "bindings/node",
+  "files": [
+    "grammar.js",
+    "tree-sitter.json"
+  ],
   "keywords": [
     "parser",
     "tree-sitter",
