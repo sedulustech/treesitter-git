@@ -33,6 +33,10 @@ tree-sitter generate
 tree-sitter test
 ```
 
+`tree-sitter test` renders each tree with `to_sexp()`, which drops node text, so the corpus asserts
+node types only. After building `git.wasm`, `node test/text.mjs` asserts the exact text of every
+named node for each corpus shape.
+
 A wasm module for jint (it wants emscripten's `dylink.0`, and one exported function):
 
 ```bash
