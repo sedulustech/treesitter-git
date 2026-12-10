@@ -4,17 +4,16 @@
   "description": "Git commit message grammar for tree-sitter",
   "license": "MIT",
   "main": "bindings/node",
-  "keywords": ["parser", "tree-sitter", "git", "commit"],
+  "keywords": [
+    "parser",
+    "tree-sitter",
+    "git",
+    "commit"
+  ],
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
   },
   "devDependencies": {
     "tree-sitter-cli": "^0.26.9"
-  },
-  "tree-sitter": [
-    {
-      "scope": "text.gitcommit",
-      "file-types": []
-    }
-  ]
+  }
 }
