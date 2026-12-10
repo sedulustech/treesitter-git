@@ -1,0 +1,23 @@
+# The corpus is the grammar's own test: every case in test/corpus names the tree it must parse to.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate the parser
+        run: npx --yes tree-sitter-cli@0.26.9 generate
+      - name: Run the corpus
+        run: npx --yes tree-sitter-cli@0.26.9 test
