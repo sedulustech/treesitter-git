@@ -22,6 +22,10 @@ narrower: `git interpret-trailers` reads only the last paragraph, and only when 
 separates it from the subject. `blank_line` exposes the paragraph break, so a consumer can apply
 git's rule; the grammar itself does not.
 
+An indented continuation line is not folded into the trailer above it. git folds that line into the
+value, and the grammar requires a key and a colon on every `trailer`, so the continuation is a
+`message_line`.
+
 There are no `diff` and no `rebase` nodes. A patch is another format, and a rule that reads a change
 wants the patch as its own unit. There is no external scanner either: the `type(scope)!` split is an
 exact shape, and an exact shape belongs to a linter, not to a classifier.
