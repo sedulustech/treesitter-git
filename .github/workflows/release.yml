@@ -17,6 +17,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22.24.0"
+      - name: Check the tag matches the manifests
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          package="$(node -p 'require("./package.json").version')"
+          grammar="$(node -p 'require("./tree-sitter.json").metadata.version')"
+          test "$package" = "$tag"
+          test "$grammar" = "$tag"
+          echo "$GITHUB_REF_NAME matches package $package and grammar $grammar"
       - name: Generate the parser
         run: npx --yes tree-sitter-cli@0.26.9 generate
       - name: Run the corpus
