@@ -14,15 +14,23 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: mymindstorm/setup-emsdk@c0f39b967594b2b09f069eecfd219642f522b596 # v9
-        with:
-          version: 5.0.7
+      - name: Install emscripten
+        # The setup-emsdk action ships a stale emsdk whose `update-tags` no longer runs, so the SDK
+        # version has to be checked out from a pinned emsdk commit instead.
+        run: |
+          git init -q /tmp/emsdk && cd /tmp/emsdk
+          git remote add origin https://github.com/emscripten-core/emsdk.git
+          git fetch -q --depth 1 origin f580e3025763bdeb407f70e933bf17c51bdc9c1f
+          git checkout -q FETCH_HEAD
+          ./emsdk install 5.0.7 > /dev/null
+          ./emsdk activate 5.0.7 > /dev/null
       - name: Generate the parser
         run: npx --yes tree-sitter-cli@0.26.9 generate
       - name: Build the wasm module
         # emscripten writes the `dylink.0` custom section web-tree-sitter 0.27 requires;
         # SIDE_MODULE=2 keeps the export list to the one function the engine calls.
         run: |
+          source /tmp/emsdk/emsdk_env.sh > /dev/null
           emcc -O0 -fvisibility=hidden -sSIDE_MODULE=2 -sWASM=1 \
             -sEXPORTED_FUNCTIONS=_tree_sitter_git -Isrc src/parser.c -o git.wasm
           sha256sum git.wasm > git.wasm.sha256
